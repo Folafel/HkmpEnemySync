@@ -1,0 +1,69 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>HkmpEnemySync</AssemblyName>
+    <RootNamespace>HkmpEnemySync</RootNamespace>
+    <Version>1.1.0</Version>
+    <Deterministic>true</Deterministic>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <NoWarn>$(NoWarn);MSB3277;CS0618</NoWarn>
+    <HollowKnightManaged Condition="'$(HollowKnightManaged)' == ''">$(MSBuildProjectDirectory)\..\hollow_knight_Data\Managed</HollowKnightManaged>
+    <HkmpModsDir>$(HollowKnightManaged)\Mods\HKMP</HkmpModsDir>
+    <StandaloneModDir>$(HollowKnightManaged)\Mods\HkmpEnemySync</StandaloneModDir>
+    <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="HKMP">
+      <HintPath>$(HkmpModsDir)\HKMP.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(HollowKnightManaged)\Assembly-CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MMHOOK_Assembly-CSharp">
+      <HintPath>$(HollowKnightManaged)\MMHOOK_Assembly-CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PlayMaker">
+      <HintPath>$(HollowKnightManaged)\PlayMaker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(HollowKnightManaged)\UnityEngine.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(HollowKnightManaged)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.Physics2DModule">
+      <HintPath>$(HollowKnightManaged)\UnityEngine.Physics2DModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MonoMod.RuntimeDetour">
+      <HintPath>$(HollowKnightManaged)\MonoMod.RuntimeDetour.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MonoMod.Utils">
+      <HintPath>$(HollowKnightManaged)\MonoMod.Utils.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="InstallStandaloneMod" AfterTargets="Build">
+    <!-- The old packaging put this DLL inside Mods\HKMP as an auto-discovered addon.
+         It is now a standalone Modding API mod that registers its addons programmatically,
+         so remove the old copy to avoid duplicate addon registration. -->
+    <Delete Files="$(HkmpModsDir)\HkmpEnemySync.dll" />
+    <Delete Files="$(HkmpModsDir)\HkmpEnemySync.pdb" />
+    <MakeDir Directories="$(StandaloneModDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(StandaloneModDir)" SkipUnchangedFiles="true" />
+    <MakeDir Directories="$(MSBuildProjectDirectory)\dist" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)\dist" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
