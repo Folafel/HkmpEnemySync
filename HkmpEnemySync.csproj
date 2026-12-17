@@ -4,7 +4,7 @@
     <LangVersion>7.3</LangVersion>
     <AssemblyName>HkmpEnemySync</AssemblyName>
     <RootNamespace>HkmpEnemySync</RootNamespace>
-    <Version>1.1.0</Version>
+    <Version>0.1.0-alpha</Version>
     <Deterministic>true</Deterministic>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
@@ -54,16 +54,4 @@
       <Private>False</Private>
     </Reference>
   </ItemGroup>
-
-  <Target Name="InstallStandaloneMod" AfterTargets="Build">
-    <!-- The old packaging put this DLL inside Mods\HKMP as an auto-discovered addon.
-         It is now a standalone Modding API mod that registers its addons programmatically,
-         so remove the old copy to avoid duplicate addon registration. -->
-    <Delete Files="$(HkmpModsDir)\HkmpEnemySync.dll" />
-    <Delete Files="$(HkmpModsDir)\HkmpEnemySync.pdb" />
-    <MakeDir Directories="$(StandaloneModDir)" />
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(StandaloneModDir)" SkipUnchangedFiles="true" />
-    <MakeDir Directories="$(MSBuildProjectDirectory)\dist" />
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)\dist" SkipUnchangedFiles="true" />
-  </Target>
 </Project>

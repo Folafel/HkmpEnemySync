@@ -10,7 +10,7 @@ namespace HkmpEnemySync
     public class EnemySyncClientAddon : ClientAddon
     {
         protected override string Name => Identifier.Name;
-        protected override string Version => Identifier.Version;
+        protected override string Version => Identifier.AddonVersion;
         public override bool NeedsNetwork => true;
 
         public EnemySyncClientAddon()
@@ -21,7 +21,7 @@ namespace HkmpEnemySync
         public override void Initialize(IClientApi clientApi)
         {
             SyncLog.Info(
-                $"HKMP called client addon Initialize (addon version {Identifier.Version})"
+                $"HKMP called client addon Initialize (addon version {Identifier.AddonVersion})"
             );
             try
             {
@@ -40,7 +40,7 @@ namespace HkmpEnemySync
     public class EnemySyncServerAddon : ServerAddon
     {
         protected override string Name => Identifier.Name;
-        protected override string Version => Identifier.Version;
+        protected override string Version => Identifier.AddonVersion;
         public override bool NeedsNetwork => true;
 
         private EnemySyncServer _server;
@@ -53,7 +53,7 @@ namespace HkmpEnemySync
         public override void Initialize(IServerApi serverApi)
         {
             SyncLog.Info(
-                $"HKMP called server addon Initialize (addon version {Identifier.Version})"
+                $"HKMP called server addon Initialize (addon version {Identifier.AddonVersion})"
             );
             try
             {

@@ -17,7 +17,9 @@ between co-op clients. It is loaded by the Modding API from `Mods\HkmpEnemySync\
 and registers an HKMP `ClientAddon` and `ServerAddon` programmatically (the same approach
 HkmpPouch uses). It uses only HKMP's built-in addon networking, so HkmpPouch is not required.
 
-Targets Hollow Knight 1.5.78.11833 and HKMP v2.4.3. Mod/addon version `1.1.0`, protocol `1`.
+Targets Hollow Knight 1.5.78.11833 and HKMP v2.4.3. Mod version `0.1.0-alpha`
+(HKMP addon version `0.1.0a`), protocol `1`. This is an early **alpha** release: expect
+missing features and protocol changes between builds.
 
 ## How it works
 

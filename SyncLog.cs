@@ -139,7 +139,7 @@ namespace HkmpEnemySync
                 WriteRaw("INFO", "================================================================");
                 WriteRaw(
                     "INFO",
-                    $"EnemySync standalone mod v{Identifier.Version} (protocol v{Protocol.Version}) starting; log file: {(_logPath.Length > 0 ? _logPath : "<unavailable>")}"
+                    $"EnemySync standalone mod v{Identifier.Version} (addon v{Identifier.AddonVersion}, protocol v{Protocol.Version}) starting; log file: {(_logPath.Length > 0 ? _logPath : "<unavailable>")}"
                 );
             }
         }
