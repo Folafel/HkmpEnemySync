@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Hkmp.Api.Server;
 using Hkmp.Api.Server.Networking;
+using Hkmp.Networking.Packet.Data;
 
 namespace HkmpEnemySync
 {
@@ -54,10 +55,10 @@ namespace HkmpEnemySync
             );
 
             _receiver.RegisterPacketHandler<HelloPacket>(ServerPacketId.Hello, OnHello);
-            _receiver.RegisterPacketHandler<EntityStateData>(ServerPacketId.EntityState, OnEntityState);
-            _receiver.RegisterPacketHandler<HealthUpdateData>(ServerPacketId.HealthUpdate, OnHealthUpdate);
-            _receiver.RegisterPacketHandler<DamageRequestData>(ServerPacketId.DamageRequest, OnDamageRequest);
-            _receiver.RegisterPacketHandler<SnapshotData>(ServerPacketId.Snapshot, OnSnapshot);
+            _receiver.RegisterPacketHandler<PacketDataCollection<EntityStateData>>(ServerPacketId.EntityState, OnEntityStates);
+            _receiver.RegisterPacketHandler<PacketDataCollection<HealthUpdateData>>(ServerPacketId.HealthUpdate, OnHealthUpdates);
+            _receiver.RegisterPacketHandler<PacketDataCollection<DamageRequestData>>(ServerPacketId.DamageRequest, OnDamageRequests);
+            _receiver.RegisterPacketHandler<PacketDataCollection<SnapshotData>>(ServerPacketId.Snapshot, OnSnapshots);
             _receiver.RegisterPacketHandler(ServerPacketId.RequestSnapshot, OnRequestSnapshot);
 
             var manager = _api.ServerManager;
@@ -372,7 +373,19 @@ namespace HkmpEnemySync
             }
         }
 
-        private void OnEntityState(ushort id, EntityStateData packet)
+        private void OnEntityStates(ushort id, PacketDataCollection<EntityStateData> packets)
+        {
+            foreach (var instance in packets.DataInstances)
+            {
+                var packet = instance as EntityStateData;
+                if (packet != null)
+                {
+                    HandleEntityState(id, packet);
+                }
+            }
+        }
+
+        private void HandleEntityState(ushort id, EntityStateData packet)
         {
             if (!IsSenderAuthority(id, out var scene))
             {
@@ -404,7 +417,19 @@ namespace HkmpEnemySync
             }
         }
 
-        private void OnHealthUpdate(ushort id, HealthUpdateData packet)
+        private void OnHealthUpdates(ushort id, PacketDataCollection<HealthUpdateData> packets)
+        {
+            foreach (var instance in packets.DataInstances)
+            {
+                var packet = instance as HealthUpdateData;
+                if (packet != null)
+                {
+                    HandleHealthUpdate(id, packet);
+                }
+            }
+        }
+
+        private void HandleHealthUpdate(ushort id, HealthUpdateData packet)
         {
             if (!IsSenderAuthority(id, out var scene))
             {
@@ -421,7 +446,19 @@ namespace HkmpEnemySync
             RelayToOthersInScene(scene, id, ClientPacketId.HealthUpdate, packet);
         }
 
-        private void OnSnapshot(ushort id, SnapshotData packet)
+        private void OnSnapshots(ushort id, PacketDataCollection<SnapshotData> packets)
+        {
+            foreach (var instance in packets.DataInstances)
+            {
+                var packet = instance as SnapshotData;
+                if (packet != null)
+                {
+                    HandleSnapshot(id, packet);
+                }
+            }
+        }
+
+        private void HandleSnapshot(ushort id, SnapshotData packet)
         {
             if (!IsSenderAuthority(id, out var scene))
             {
@@ -458,7 +495,19 @@ namespace HkmpEnemySync
             }
         }
 
-        private void OnDamageRequest(ushort id, DamageRequestData packet)
+        private void OnDamageRequests(ushort id, PacketDataCollection<DamageRequestData> packets)
+        {
+            foreach (var instance in packets.DataInstances)
+            {
+                var packet = instance as DamageRequestData;
+                if (packet != null)
+                {
+                    HandleDamageRequest(id, packet);
+                }
+            }
+        }
+
+        private void HandleDamageRequest(ushort id, DamageRequestData packet)
         {
             var scene = GetPlayerScene(id);
             if (string.IsNullOrEmpty(scene))

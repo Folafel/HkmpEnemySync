@@ -1,4 +1,5 @@
 using Hkmp.Networking.Packet;
+using Hkmp.Networking.Packet.Data;
 
 namespace HkmpEnemySync
 {
@@ -38,13 +39,13 @@ namespace HkmpEnemySync
                 case ServerPacketId.Hello:
                     return new HelloPacket();
                 case ServerPacketId.EntityState:
-                    return new EntityStateData();
+                    return new PacketDataCollection<EntityStateData>();
                 case ServerPacketId.HealthUpdate:
-                    return new HealthUpdateData();
+                    return new PacketDataCollection<HealthUpdateData>();
                 case ServerPacketId.DamageRequest:
-                    return new DamageRequestData();
+                    return new PacketDataCollection<DamageRequestData>();
                 case ServerPacketId.Snapshot:
-                    return new SnapshotData();
+                    return new PacketDataCollection<SnapshotData>();
                 case ServerPacketId.RequestSnapshot:
                     return new EmptyPacketData();
                 default:
@@ -61,13 +62,13 @@ namespace HkmpEnemySync
                 case ClientPacketId.AuthorityUpdate:
                     return new AuthorityUpdatePacket();
                 case ClientPacketId.EntityState:
-                    return new EntityStateData();
+                    return new PacketDataCollection<EntityStateData>();
                 case ClientPacketId.HealthUpdate:
-                    return new HealthUpdateData();
+                    return new PacketDataCollection<HealthUpdateData>();
                 case ClientPacketId.DamageRequest:
-                    return new DamageRequestData();
+                    return new PacketDataCollection<DamageRequestData>();
                 case ClientPacketId.Snapshot:
-                    return new SnapshotData();
+                    return new PacketDataCollection<SnapshotData>();
                 case ClientPacketId.RequestSnapshot:
                     return new EmptyPacketData();
                 default:

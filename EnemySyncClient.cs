@@ -6,6 +6,7 @@ using System.Text;
 using Hkmp.Api.Client;
 using Hkmp.Api.Client.Networking;
 using Hkmp.Networking.Packet;
+using Hkmp.Networking.Packet.Data;
 using HutongGames.PlayMaker;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -168,10 +169,10 @@ namespace HkmpEnemySync
 
             _receiver.RegisterPacketHandler<WelcomePacket>(ClientPacketId.Welcome, OnWelcome);
             _receiver.RegisterPacketHandler<AuthorityUpdatePacket>(ClientPacketId.AuthorityUpdate, OnAuthorityUpdate);
-            _receiver.RegisterPacketHandler<EntityStateData>(ClientPacketId.EntityState, OnRemoteEntityState);
-            _receiver.RegisterPacketHandler<HealthUpdateData>(ClientPacketId.HealthUpdate, OnRemoteHealthUpdate);
-            _receiver.RegisterPacketHandler<DamageRequestData>(ClientPacketId.DamageRequest, OnDamageRequest);
-            _receiver.RegisterPacketHandler<SnapshotData>(ClientPacketId.Snapshot, OnSnapshot);
+            _receiver.RegisterPacketHandler<PacketDataCollection<EntityStateData>>(ClientPacketId.EntityState, OnRemoteEntityStates);
+            _receiver.RegisterPacketHandler<PacketDataCollection<HealthUpdateData>>(ClientPacketId.HealthUpdate, OnRemoteHealthUpdates);
+            _receiver.RegisterPacketHandler<PacketDataCollection<DamageRequestData>>(ClientPacketId.DamageRequest, OnDamageRequests);
+            _receiver.RegisterPacketHandler<PacketDataCollection<SnapshotData>>(ClientPacketId.Snapshot, OnSnapshots);
             _receiver.RegisterPacketHandler(ClientPacketId.RequestSnapshot, OnRequestSnapshot);
             SyncLog.Info("Client addon registered 7 packet handlers");
 
@@ -1442,7 +1443,19 @@ namespace HkmpEnemySync
         // Receiving remote data
         // ------------------------------------------------------------------
 
-        private void OnRemoteEntityState(EntityStateData packet)
+        private void OnRemoteEntityStates(PacketDataCollection<EntityStateData> packets)
+        {
+            foreach (var instance in packets.DataInstances)
+            {
+                var packet = instance as EntityStateData;
+                if (packet != null)
+                {
+                    HandleRemoteEntityState(packet);
+                }
+            }
+        }
+
+        private void HandleRemoteEntityState(EntityStateData packet)
         {
             if (_isAuthority || !_remoteModeActive || !_hasAuthorityInfo || !_localPlayerId.HasValue)
             {
@@ -1468,7 +1481,19 @@ namespace HkmpEnemySync
                 packet.Rotation, false);
         }
 
-        private void OnRemoteHealthUpdate(HealthUpdateData packet)
+        private void OnRemoteHealthUpdates(PacketDataCollection<HealthUpdateData> packets)
+        {
+            foreach (var instance in packets.DataInstances)
+            {
+                var packet = instance as HealthUpdateData;
+                if (packet != null)
+                {
+                    HandleRemoteHealthUpdate(packet);
+                }
+            }
+        }
+
+        private void HandleRemoteHealthUpdate(HealthUpdateData packet)
         {
             if (_isAuthority || !_remoteModeActive || !_hasAuthorityInfo || !_localPlayerId.HasValue)
             {
@@ -1527,7 +1552,19 @@ namespace HkmpEnemySync
             }
         }
 
-        private void OnSnapshot(SnapshotData packet)
+        private void OnSnapshots(PacketDataCollection<SnapshotData> packets)
+        {
+            foreach (var instance in packets.DataInstances)
+            {
+                var packet = instance as SnapshotData;
+                if (packet != null)
+                {
+                    HandleSnapshot(packet);
+                }
+            }
+        }
+
+        private void HandleSnapshot(SnapshotData packet)
         {
             if (_isAuthority || !_remoteModeActive || !_hasAuthorityInfo || !_localPlayerId.HasValue)
             {
@@ -2066,7 +2103,19 @@ namespace HkmpEnemySync
             }
         }
 
-        private void OnDamageRequest(DamageRequestData packet)
+        private void OnDamageRequests(PacketDataCollection<DamageRequestData> packets)
+        {
+            foreach (var instance in packets.DataInstances)
+            {
+                var packet = instance as DamageRequestData;
+                if (packet != null)
+                {
+                    HandleDamageRequest(packet);
+                }
+            }
+        }
+
+        private void HandleDamageRequest(DamageRequestData packet)
         {
             if (!_isAuthority || !_hasAuthorityInfo || !_localPlayerId.HasValue)
             {
